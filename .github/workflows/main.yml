@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python model4.py
+      - run: python football_predictor.py
         env:
           TZ: Africa/Nairobi   # so kickoff times in the message show Kenya time
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
