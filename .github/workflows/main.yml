@@ -1,0 +1,24 @@
+name: Daily football picks
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # 06:00 UTC = 09:00 Kenya time (EAT, UTC+3)
+  workflow_dispatch:       # lets you run it manually from the Actions tab
+
+jobs:
+  picks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python model4.py
+        env:
+          TZ: Africa/Nairobi   # so kickoff times in the message show Kenya time
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
